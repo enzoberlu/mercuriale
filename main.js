@@ -107,6 +107,7 @@
   async function boot() {
     shell();
     await M.load();
+    if (S.cfg && S.cfg.mode === 'demo' && !M.hasDemo()) await M.reset(); // ancienne démo sur la version privée : on repart de l'accueil
     M.applyTheme();
     if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', M.applyTheme);
     booted = true;

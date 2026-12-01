@@ -5,10 +5,10 @@
    et l'appli propose de recharger.
    Les appels au serveur Google (script.google.com) ne passent jamais par ce cache.
    IMPORTANT : après toute modification d'un fichier de l'appli, publier aussi ce fichier avec un nouveau numéro. */
-const VERSION = 'merc-1.5.0-b87c438b4c';
+const VERSION = 'merc-1.5.0-e402a7d1b6';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './app.css',
-  './demo-data.js', './core.js', './ui.js', './views.js', './main.js',
+  './core.js', './ui.js', './views.js', './main.js',
   './barlow-condensed-latin-500-normal.woff2', './barlow-condensed-latin-600-normal.woff2', './barlow-condensed-latin-700-normal.woff2',
   './barlow-latin-400-normal.woff2', './barlow-latin-500-normal.woff2', './barlow-latin-700-normal.woff2',
   './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './favicon.svg'

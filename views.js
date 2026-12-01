@@ -859,6 +859,17 @@
   /* ============================================================ BIENVENUE / CONNEXION */
   V.bienvenue = (root) => {
     const wiped = M.lsGet('wiped', null);
+    if (!M.hasDemo()) {
+      // version privée : rien n'est montré avant l'invitation
+      root.innerHTML = `<div class="welcome">${M.mark('mark')}
+        <div><h1>Mercuriale</h1><p class="lead" style="margin-top:10px">Application privée. L’accès se fait uniquement avec une invitation personnelle de l’administrateur.</p></div>
+        ${M.isIOS() && M.isStandalone() && !M.pendingInvite() ? `<div class="callout">Sur iPhone, l’appli installée ne voit pas une connexion faite dans Safari. Touche « Rejoindre la base de mon équipe » et colle ton lien d’invitation (appui long sur le lien dans ton message, puis Copier).</div>` : ''}
+        ${wiped === 'revoked' ? `<div class="callout bad">Cet appareil a été déconnecté par l’administrateur et ses données ont été effacées. Pour revenir, demande une nouvelle invitation.</div>` : ''}
+        <div class="choice"><button type="button" id="wjoin"><b>Rejoindre la base de mon équipe</b><span>Colle le lien d’invitation reçu de l’administrateur.</span></button></div>
+        <p class="small faint">Pas d’invitation ? Demande-la à ton administrateur.</p></div>`;
+      $('#wjoin', root).onclick = () => M.connectSheet();
+      return;
+    }
     root.innerHTML = `<div class="welcome">${M.mark('mark')}
       <div><h1>Mercuriale</h1><p class="lead" style="margin-top:10px">Les prix d’achat fruits et légumes des quatre dépôts, au même endroit : saisis-les en quelques secondes, compare, et vois où acheter moins cher, transport compris.</p></div>
       ${M.isIOS() && M.isStandalone() && !M.pendingInvite() ? `<div class="callout">Sur iPhone, l’appli installée ne voit pas une connexion faite dans Safari. Touche « Rejoindre la base de mon équipe » et colle ton lien d’invitation (appui long sur le lien dans ton message, puis Copier).</div>` : ''}

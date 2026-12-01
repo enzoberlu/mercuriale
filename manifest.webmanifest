@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Mercuriale — prix d’achat F&L",
   "short_name": "Mercuriale",
-  "description": "Saisir, comparer et optimiser les prix d’achat fruits et légumes des 4 dépôts.",
+  "description": "Application privée, accès sur invitation.",
   "lang": "fr",
   "start_url": "./#/accueil",
   "scope": "./",

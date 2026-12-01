@@ -645,6 +645,9 @@ M.parseInvite = txt => {
 
 /* effacement de l'appareil (déconnexion, code désactivé par l'administrateur) */
 M.wipe = async why => { await M.reset(); if (why) M.lsSet('wiped', why); M.emit('route'); if (location.hash !== '#/bienvenue') location.hash = '#/bienvenue'; };
+/* démo disponible seulement si ses données fictives sont livrées (fichier de test, démo en ligne) ;
+   la version publiée sur GitHub ne les contient pas : accès sur invitation uniquement */
+M.hasDemo = () => !!window.MERC_DEMO;
 M.reset = async () => { await M.kvClear(); S.cfg = null; S.demoAdm = null; M.lsSet('cfg', null); M.lsSet('cart', []); M.lsSet('draft', null); S.data = { prix: [], produits: [], fournisseurs: [], volumes: [], params: M.defaultParams(), acces: [] }; S.queue = []; S.rejected = []; M.reindex(); };
 
 /* ------------------------------------------------------------ export CSV */
